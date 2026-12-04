@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-noto-sans), "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-serif: var(--font-noto-serif), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-hand: var(--font-hand), var(--font-noto-serif), cursive;
+  --color-forest: #0b5d3f;
+  --color-forest-deep: #063826;
+  --color-forest-soft: #14784f;
+  --color-ink: #13271f;
+  --color-sub: #4d6358;
+  --color-line: #d4e4da;
+  --color-pale: #f2f8f4;
+  --color-pill: #d9f1e3;
+  --color-accent: #0b8f52;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "palt";
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3 {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+p {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+/* 手書き風見出し */
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  transform: rotate(-5deg) skewX(-8deg);
+  transform-origin: left center;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+
+/* 斜めコラージュ */
+.slant {
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}
+.slant-last {
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 768px) {
+  .fade-left {
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+  }
+}
+@media (min-width: 1024px) {
+  .fade-left-lg {
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+  }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.fade-right {
+  mask-image: linear-gradient(to left, transparent 0%, #000 55%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 55%);
+}
+
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-line {
+  animation: scroll-line 2.4s ease-in-out infinite;
+}
+
+/* ───────── 動き ───────── */
+.write {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* スクロールで現れる要素の「隠れた初期状態」。
+     .fx は JS が有効なときだけ <html> に付き、表示は ScrollFx が再生する */
+  .fx [data-reveal] {
+    opacity: 0;
+  }
+  .fx [data-slide] {
+    opacity: 0;
+  }
+  .fx [data-reveal="wipe"],
+  .fx [data-reveal="line"],
+  .fx [data-reveal="stagger"] {
+    opacity: 1;
+  }
+  .fx [data-reveal="stagger"] > * {
+    opacity: 0;
+  }
+  .fx [data-reveal="wipe"] img {
+    clip-path: inset(0 100% 0 0);
+  }
+  .fx [data-reveal="line"] {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* ヒーロー: 写真がゆっくり引き、見出しが筆で書くように現れる */
+  .hero-zoom img {
+    animation: hero-zoom 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .write {
+    display: block;
+    animation: write 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: var(--wd, 0.35s);
+  }
+  /* 書き文字の画像: 左から筆を運ぶように現れる */
+  .write-img {
+    animation: write-img 1.25s cubic-bezier(0.65, 0, 0.35, 1) var(--wd, 0.3s) both;
+  }
+  .rise {
+    animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--wd, 1.2s);
+  }
+  /* ヘッダー: ページを開いたときに上からすっと降りてくる */
+  .head-in {
+    animation: head-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--wd, 0.1s);
+  }
+  .grow-x {
+    transform-origin: left;
+    animation: grow-x 1s cubic-bezier(0.77, 0, 0.18, 1) both;
+    animation-delay: var(--wd, 0.1s);
+  }
+
+  /* 背景写真がスクロールに合わせてわずかに動く */
+  @supports (animation-timeline: view()) {
+    .parallax img {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+@keyframes write {
+  from { clip-path: inset(-0.4em 100% -0.4em 0); opacity: 0.4; }
+  to { clip-path: inset(-0.4em -0.4em -0.4em 0); opacity: 1; }
+}
+@keyframes write-img {
+  from { clip-path: inset(0 100% 0 0); opacity: 0.3; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes head-in {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes parallax {
+  from { transform: translateY(-7%) scale(1.16); }
+  to { transform: translateY(7%) scale(1.16); }
+}

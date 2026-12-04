@@ -1,0 +1,58 @@
+{
+  "ito": {
+    "width": 1477,
+    "height": 667,
+    "split": [
+      58.0,
+      30.5
+    ]
+  },
+  "nakamura": {
+    "width": 1480,
+    "height": 678,
+    "split": [
+      48.0,
+      40.0
+    ]
+  },
+  "sato": {
+    "width": 1573,
+    "height": 667,
+    "split": [
+      51.0,
+      35.0
+    ]
+  },
+  "suzuki": {
+    "width": 1462,
+    "height": 724,
+    "split": [
+      49.5,
+      36.0
+    ]
+  },
+  "takahashi": {
+    "width": 1572,
+    "height": 751,
+    "split": [
+      56.0,
+      39.5
+    ]
+  },
+  "yamamoto": {
+    "width": 1513,
+    "height": 654,
+    "split": [
+      53.0,
+      34.5
+    ]
+  },
+  "top": {
+    "width": 1549,
+    "height": 742,
+    "split": [
+      58.5,
+      33.5
+    ]
+  }
+}
