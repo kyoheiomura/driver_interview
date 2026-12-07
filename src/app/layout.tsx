@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s｜AXLE",
   },
   description:
-    "AXLE（アクスル）は、トラックドライバー一人ひとりの「軸」を伝えるメディアです。暮らしを見えないところで支える人たちの想いと実力を伝え、企業との新しい出会いをつくります。",
+    "AXLE（アクスル）は、トラックドライバー一人ひとりの想いを伝えるメディアです。暮らしを見えないところで支える人たちと、企業との新しい出会いをつくります。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
