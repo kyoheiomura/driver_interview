@@ -53,7 +53,7 @@ export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
           <span className="text-[10px] font-medium tracking-[0.14em] opacity-85">{SITE_KANA}</span>
         </span>
         <span className="mt-1.5 text-[9px] leading-none font-medium tracking-[0.16em] opacity-85">
-          トラックドライバーの「軸」を伝えるメディア
+          トラックドライバーの想いを伝えるメディア
         </span>
       </span>
     </Link>
