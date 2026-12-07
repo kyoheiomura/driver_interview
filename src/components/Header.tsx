@@ -5,7 +5,7 @@ import { Arrow, Logo } from "./ui";
 export const NAV = [
   { key: "search", label: "プロフェッショナルを探す", href: "/professionals" },
   { key: "feature", label: "特集・インタビュー", href: "/#feature" },
-  { key: "about", label: "このメディアについて", href: "/#about" },
+  { key: "about", label: "AXLEとは", href: "/#axle" },
 ] as const;
 
 type Props = {

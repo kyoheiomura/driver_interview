@@ -26,11 +26,11 @@ const hand = Zen_Kurenaido({
 
 export const metadata: Metadata = {
   title: {
-    default: "Truck Professionals｜トラックドライバーのプロフェッショナルと企業をつなぐ",
-    template: "%s｜Truck Professionals",
+    default: "AXLE（アクスル）｜トラックドライバーのプロフェッショナルと企業をつなぐ",
+    template: "%s｜AXLE",
   },
   description:
-    "走る誇り、運ぶ未来。日本の物流を支えるトラックドライバー一人ひとりの想いと実力を伝え、企業との新しい出会いをつくるメディアです。",
+    "AXLE（アクスル）は、トラックドライバー一人ひとりの「軸」を伝えるメディアです。暮らしを見えないところで支える人たちの想いと実力を伝え、企業との新しい出会いをつくります。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

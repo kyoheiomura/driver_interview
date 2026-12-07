@@ -26,7 +26,7 @@ export default function Footer() {
           ))}
         </nav>
         <p className="text-[11px] tracking-wider text-white/80 lg:ml-auto lg:self-end">
-          © Truck Professionals. All rights reserved.
+          © AXLE. All rights reserved.
         </p>
       </div>
     </footer>
