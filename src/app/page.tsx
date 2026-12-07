@@ -136,85 +136,81 @@ export default function Home() {
           </div>
         </section>
 
-        {/* このメディアについて */}
-        <section id="about" className="scroll-mt-6 bg-gradient-to-b from-white to-pale">
+        {/* AXLEとは（メディア名の由来） */}
+        <section id="axle" className="scroll-mt-6 bg-gradient-to-b from-white to-pale">
           <div className="mx-auto max-w-[1360px] px-6 py-16 md:px-14 lg:py-20">
             <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)] lg:items-center">
               <div data-reveal="stagger">
-                <p className="font-serif text-[11px] tracking-[0.35em] text-sub">ABOUT</p>
+                <p className="font-serif text-[11px] tracking-[0.35em] text-sub">ABOUT AXLE</p>
                 <h2 className="mt-5 font-serif text-[clamp(1.6rem,2.5vw,2.1rem)] font-bold leading-[1.6] tracking-[0.08em]">
-                  運ぶ人を知れば、
+                  見えないところで、
                   <br />
-                  任せたい理由が見つかる。
+                  社会を動かしている。
                 </h2>
                 <p className="mt-7 text-[15px] leading-[2.1] text-ink/85">
-                  店に並ぶ食品も、工場に届く部品も、玄関先の荷物も。
-                  私たちの暮らしにあるモノのほとんどは、誰かがトラックで運んでいます。
-                  つくる人と受け取る人のあいだには、いつもドライバーがいます。
+                  アクスル（axle）は、左右の車輪をつなぎ、車体と荷の重さを受け止める車軸のこと。
+                  外からはほとんど見えません。けれど、これがなければトラックは1メートルも進めません。
                 </p>
                 <p className="mt-4 text-[15px] leading-[2.1] text-ink/85">
-                  同じ荷物、同じ道でも、誰が運ぶかで仕事は変わります。
-                  Truck Professionals は、ハンドルを握る一人ひとりの歩みと想いを伝え、
+                  店に商品が並ぶこと。荷物が届くこと。
+                  その当たり前を、見えないところで支えている人たちがいます。
+                  AXLEは、トラックドライバー一人ひとりの「軸」を伝え、
                   企業との新しい出会いをつくるメディアです。
                 </p>
               </div>
 
-              {/* 道の図: つくる人と受け取る人のあいだを、運ぶ人がつなぐ。凡例は離さず、図に直接書き込む */}
+              {/* 車軸の図: トラックを後ろから見たところ。荷台の荷＝荷物と待つ人の期待 / それを下で受け止める車軸＝トラックドライバー。凡例は離さず、図に直接書き込む */}
               <figure data-reveal="">
                 <svg
-                  viewBox="0 0 520 240"
+                  viewBox="0 0 520 312"
                   className="h-auto w-full"
                   fill="none"
                   role="img"
-                  aria-label="道の図。つくる人と受け取る人のあいだを、運ぶ人であるトラックドライバーがつないでいる。"
+                  aria-label="トラックを後ろから見た図。荷台に積まれた荷は荷物とそれを待つ人の期待、その重さを下で受け止めて車輪を動かす車軸はトラックドライバーを表す。"
                 >
-                  <path d="M60 120h400" className="stroke-forest" strokeWidth="14" strokeLinecap="round" />
-                  <path d="M76 120h368" className="stroke-white" strokeWidth="2" strokeDasharray="14 12" />
-                  {/* 引き出し線 */}
-                  <path d="M260 146v34" className="stroke-sub" strokeWidth="1" />
-                  {[60, 460].map((x) => (
-                    <circle key={x} cx={x} cy="120" r="13" className="fill-white stroke-forest" strokeWidth="3" />
+                  {/* 地面 */}
+                  <path d="M40 268h190M290 268h190" className="stroke-line" strokeWidth="1.5" strokeLinecap="round" />
+                  {/* 荷台と、積まれた荷物 */}
+                  <rect x="140" y="56" width="240" height="130" rx="4" className="fill-white stroke-forest" strokeWidth="2.5" />
+                  {[
+                    [191, 86], [265, 86],
+                    [154, 136], [228, 136], [302, 136],
+                  ].map(([x, y]) => (
+                    <g key={`${x}-${y}`}>
+                      <rect x={x} y={y} width="64" height="44" rx="2" className="fill-pale stroke-forest" strokeWidth="1.5" />
+                      <path d={`M${x + 32} ${y}v14`} className="stroke-forest" strokeWidth="1.5" />
+                    </g>
                   ))}
-                  <circle cx="260" cy="120" r="26" className="fill-accent stroke-white" strokeWidth="4" />
-                  {/* トラック */}
-                  <path
-                    d="M246 111h16v15h-16zM262 115h6l5 5v6h-11zM251 129a2.500 2.500 0 1 0 0 .01M267 129a2.500 2.500 0 1 0 0 .01"
-                    className="fill-white"
-                  />
-                  <text x="60" y="84" textAnchor="middle" fontSize="16" letterSpacing="1.2" className="fill-forest font-bold">
-                    つくる人
+                  {/* 荷台の床と、車軸に載せる支え */}
+                  <rect x="132" y="186" width="256" height="11" rx="2" className="fill-forest" />
+                  <path d="M196 197v24M324 197v24" className="stroke-forest" strokeWidth="5" />
+                  {/* 引き出し線 */}
+                  <path d="M260 56V42M260 246v32" className="stroke-sub" strokeWidth="1" />
+                  {/* 車軸 */}
+                  <path d="M104 226h312" className="stroke-accent" strokeWidth="11" />
+                  <circle cx="260" cy="226" r="19" className="fill-accent stroke-white" strokeWidth="3" />
+                  {/* 車輪 */}
+                  {[68, 414].map((x) => (
+                    <rect key={x} x={x} y="184" width="38" height="84" rx="11" className="fill-forest" />
+                  ))}
+                  <text x="260" y="28" textAnchor="middle" fontSize="16" letterSpacing="1.2" className="fill-forest font-bold">
+                    荷 ＝ 荷物と、それを待つ人の期待
                   </text>
-                  <text x="460" y="84" textAnchor="middle" fontSize="16" letterSpacing="1.2" className="fill-forest font-bold">
-                    受け取る人
-                  </text>
-                  <text x="260" y="204" textAnchor="middle" fontSize="16" letterSpacing="1.2" className="fill-accent font-bold">
-                    運ぶ人 ＝ トラックドライバー
+                  <text x="260" y="300" textAnchor="middle" fontSize="16" letterSpacing="1.2" className="fill-accent font-bold">
+                    車軸 ＝ トラックドライバー
                   </text>
                 </svg>
               </figure>
             </div>
 
-            <div data-reveal="stagger" className="mt-14 grid gap-x-12 gap-y-9 border-t border-line pt-10 md:grid-cols-2 lg:mt-16">
-              {[
-                {
-                  en: "PRIDE",
-                  ja: "走る誇り",
-                  text: "無事に届けて当たり前。その当たり前を、毎日積み重ねている人たちがいます。語られることの少ない仕事へのこだわりと誇りを、一人ずつ紹介します。",
-                },
-                {
-                  en: "FUTURE",
-                  ja: "運ぶ未来",
-                  text: "免許や経歴だけでは見えない人柄や想いまで伝えることで、企業と、信頼して任せられるドライバーとの出会いをつくります。その出会いが、物流のこれからを支えます。",
-                },
-              ].map((m) => (
-                <div key={m.en}>
-                  <p className="flex items-baseline gap-4">
-                    <span className="text-[22px] font-bold leading-none tracking-[0.3em] text-forest">{m.en}</span>
-                    <span className="font-serif text-[15px] font-bold tracking-[0.1em] text-accent">{m.ja}</span>
-                  </p>
-                  <p className="mt-4 text-sm leading-[2] text-ink/85">{m.text}</p>
-                </div>
-              ))}
+            <div data-reveal="stagger" className="mt-14 border-t border-line pt-10 lg:mt-16">
+              <p className="flex items-baseline gap-4">
+                <span className="text-[22px] font-bold leading-none tracking-[0.3em] text-forest">AXLE</span>
+                <span className="font-serif text-[15px] font-bold tracking-[0.1em] text-accent">見えないところで、支える</span>
+              </p>
+              <p className="mt-4 max-w-3xl text-sm leading-[2] text-ink/85">
+                荷物と、それを待つ人の期待を背負って走る。無事に届けて当たり前、その当たり前を毎日積み重ねている人たちがいます。普段は意識されることの少ないその仕事を、一人ずつ紹介します。
+              </p>
             </div>
           </div>
         </section>

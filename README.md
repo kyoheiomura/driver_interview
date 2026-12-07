@@ -1,4 +1,6 @@
-# Truck Professionals
+# AXLE（アクスル）
+
+メディア名は車軸（axle）から。由来の説明はTOPの「AXLEとは」（`/#axle`）、ロゴは `src/components/ui.tsx` の `Logo` / `AxleMark`。
 
 トラックドライバーのプロフェッショナルと企業をつなぐメディアサイト（Next.js App Router / Tailwind CSS v4）。
 施工管理版（`../professional_interview`）をもとに、内容をトラックドライバー向けに、色を爽やかなグリーンに変えたもの。

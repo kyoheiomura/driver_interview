@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export const SITE_NAME = "Truck Professionals";
+export const SITE_NAME = "AXLE";
+export const SITE_KANA = "アクスル";
 
 export function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -19,12 +20,23 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-/** 地平線へ伸びていく道の印。走り続けるドライバーの道をそのまま形にしている */
-export function RoadMark({ className = "" }: { className?: string }) {
+/** 車軸（アクスル）の印。左右の車輪を一本の軸がつないでいる。メディア名 AXLE の由来をそのまま形にしている */
+export function AxleMark({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 44 30" className={className} fill="currentColor" aria-hidden>
-      <path d="M0 30C3 14 14 3 31 0h13C27 4 17 14 14 30H0Z" />
-      <path d="M19 30c2-12 8-21 19-26l-2 26h-6l1-15c-3 4-5 9-6 15h-6Z" />
+    <svg
+      viewBox="0 0 40 22"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden
+    >
+      <rect x="1.5" y="2" width="7" height="18" rx="2.5" />
+      <rect x="31.500" y="2" width="7" height="18" rx="2.5" />
+      <path d="M8.500 11h7.500M24 11h7.500" />
+      <circle cx="20" cy="11" r="4" />
     </svg>
   );
 }
@@ -32,11 +44,17 @@ export function RoadMark({ className = "" }: { className?: string }) {
 export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
   const color = tone === "light" ? "text-white" : "text-forest";
   return (
-    <Link href="/" aria-label={`${SITE_NAME} トラックドライバーのプロに出会うメディア`} className={`flex items-center gap-3 ${color}`}>
-      <RoadMark className="h-[30px] w-11" />
-      <span className="flex flex-col text-[17px] leading-[1.15] font-bold tracking-[0.04em]">
-        <span>Truck</span>
-        <span className="text-[14px] font-medium">Professionals</span>
+    <Link href="/" aria-label={`${SITE_NAME}（${SITE_KANA}） トラックドライバーのプロに出会うメディア`} className={`flex items-center gap-3 ${color}`}>
+      <AxleMark className="h-[22px] w-10" />
+      <span className="flex flex-col">
+        <span className="flex items-baseline gap-2 leading-none">
+          <span className="text-[21px] font-bold tracking-[0.3em]">{SITE_NAME}</span>
+          {/* 「アクセル」と読まれやすいので、読みを必ず添える */}
+          <span className="text-[10px] font-medium tracking-[0.14em] opacity-85">{SITE_KANA}</span>
+        </span>
+        <span className="mt-1.5 text-[9px] leading-none font-medium tracking-[0.16em] opacity-85">
+          トラックドライバーの「軸」を伝えるメディア
+        </span>
       </span>
     </Link>
   );
